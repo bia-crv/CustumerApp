@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "241175520624",
+    "project_id": "customersapp-582f6",
+    "storage_bucket": "customersapp-582f6.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:241175520624:android:24ef54acfe77ce6ff41bb5",
+        "android_client_info": {
+          "package_name": "com.example.customersapp"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBuSrygIb92QIKK0C9zVkikmcDXgsPjBvE"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
