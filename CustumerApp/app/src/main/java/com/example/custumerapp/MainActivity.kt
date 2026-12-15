@@ -1,5 +1,6 @@
 package com.example.custumerapp
 
+import android.content.Intent
 import android.os.Bundle
 import android.widget.Button
 import android.widget.EditText
@@ -10,7 +11,7 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.google.firebase.firestore.FirebaseFirestore
-import android.content.Intent
+import com.google.firebase.firestore.Source
 
 class MainActivity : AppCompatActivity() {
 
@@ -72,10 +73,11 @@ class MainActivity : AppCompatActivity() {
                 "BALANCE" to balanceText.toDouble()
             )
 
-            // Count the customers to create the next ID (5, 6, 7...)
-            db.collection("customers").get()
+            // Find the highest numeric ID on the server and use the next one
+            db.collection("customers").get(Source.SERVER)
                 .addOnSuccessListener { result ->
-                    val nextId = (result.size() + 1).toString()
+                    val maxId = result.documents.mapNotNull { it.id.toIntOrNull() }.maxOrNull() ?: 0
+                    val nextId = (maxId + 1).toString()
 
                     // Save the customer using that ID
                     db.collection("customers").document(nextId).set(customer)
@@ -90,30 +92,30 @@ class MainActivity : AppCompatActivity() {
                         }
                 }
                 .addOnFailureListener { e ->
-                    Toast.makeText(this, "Error: ${e.message}", Toast.LENGTH_LONG).show()
+                    Toast.makeText(this, "No connection: ${e.message}", Toast.LENGTH_LONG).show()
                 }
         }
 
         // ===== TOTAL BALANCE BUTTON =====
         btnTotal.setOnClickListener {
-            // Get all customers from the collection
-            db.collection("customers").get()
+            // Get all customers from the server
+            db.collection("customers").get(Source.SERVER)
                 .addOnSuccessListener { result ->
                     var total = 0.0
                     // Go through each customer and add its BALANCE
                     for (doc in result) {
                         val value = doc.get("BALANCE")
                         total += when (value) {
-                            is Number -> value.toDouble()              // stored as a number
-                            is String -> value.toDoubleOrNull() ?: 0.0 // stored as text
-                            else -> 0.0                                // field missing
+                            is Number -> value.toDouble()
+                            is String -> value.toDoubleOrNull() ?: 0.0
+                            else -> 0.0
                         }
                     }
                     // Show the total on screen with 2 decimal places
                     tvTotal.text = "Total Balance: %.2f".format(total)
                 }
                 .addOnFailureListener { e ->
-                    Toast.makeText(this, "Error: ${e.message}", Toast.LENGTH_LONG).show()
+                    Toast.makeText(this, "No connection: ${e.message}", Toast.LENGTH_LONG).show()
                 }
         }
     }

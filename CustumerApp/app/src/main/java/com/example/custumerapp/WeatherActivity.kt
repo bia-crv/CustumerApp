@@ -40,10 +40,18 @@ class WeatherActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_weather)
 
+        // Go back to the main screen
+        findViewById<Button>(R.id.btnBack).setOnClickListener {
+            finish()
+        }
+
+
         tvLive = findViewById(R.id.tvLive)
         tvCount = findViewById(R.id.tvCount)
         tvAverage = findViewById(R.id.tvAverage)
         val btnCapture = findViewById<Button>(R.id.btnCapture)
+
+
 
         // Capture the current temperature, add it to the list and show the average
         btnCapture.setOnClickListener {
